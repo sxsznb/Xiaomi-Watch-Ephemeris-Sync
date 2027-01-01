@@ -6,10 +6,10 @@
 
 ## 下载
 
-- **一键安装器** `install_eph_launcher.ps1`（29 KB，自动装 Python + 依赖、注册协议与 Win10 私有链）→ [download.sxsznb.cn/install_eph_launcher.ps1](https://download.sxsznb.cn/install_eph_launcher.ps1)
-- **单文件工具** `epo_sync.py`（176 KB，内联全部依赖，支持星历 + 系统天气推送）→ [download.sxsznb.cn/ephemeris/epo_sync.py](https://download.sxsznb.cn/ephemeris/epo_sync.py)
+- **一键安装器** `install_eph_launcher.ps1`（约 40 KB，自动装 Python + 依赖、注册协议与 Win10 私有链）→ [download.sxsznb.cn/install_eph_launcher.ps1](https://download.sxsznb.cn/install_eph_launcher.ps1)
+- **单文件工具** `epo_sync.py`（约 194 KB，内联全部依赖，支持星历 + 系统天气推送）→ [download.sxsznb.cn/ephemeris/epo_sync.py](https://download.sxsznb.cn/ephemeris/epo_sync.py)
 
-SHA-256：安装器 `be60786a5b046f53…` / 工具 `006d4bd3e66a25f0…`。安装器内置工具 hash 校验（`006d4bd3e66a25f0714fdb03b5eae310678320491d1736fc536880effa43c6d5`），下到篡改版会直接拒绝运行。
+SHA-256：安装器 `05091b9035e78db1…` / 工具 `e5c1fe13727c7cb5…`。安装器内置工具 hash 校验（`e5c1fe13727c7cb5adc39c9e5eb908240868f941cf10e411de86e9fda917d2c6`），下到篡改版会直接拒绝运行。
 
 ---
 
@@ -288,7 +288,7 @@ AstroBox 会**闪关再开**（kill→重启，正常），后台自动推完并
 
 ### 10.1 Python 单文件（推荐，零散依赖）
 
-`Python单文件/epo_sync.py` 已内联全部模块，只需 Python 3.10+ 和 `pycryptodome`：
+根目录 `epo_sync.py`（或与之一致的 `Python单文件/epo_sync.py`）已内联全部模块，只需 Python 3.10+ 和 `pycryptodome`：
 
 ```bash
 pip install pycryptodome
@@ -329,7 +329,7 @@ authkey 与手表 MAC 默认自动从 AstroBox 本地存储提取（也可用 `-
 
 ### 10.2 AstroBox 插件（一键）
 
-1. 导入 `Xiaomi-Watch-Ephemeris-Sync-v4.7.0.abp`（或把 `AstroBox插件/` 放进 AstroBox 插件目录 `%APPDATA%\moe.astralsight.astrobox\plugins\Xiaomi Watch Ephemeris Sync\`，含 `manifest.json` + `plugin.wasm` + `icon.png`）。
+1. 从 [GitHub Releases](https://github.com/sxsznb/Xiaomi-Watch-Ephemeris-Sync/releases/latest) 下载并导入最新版 `.abp`（当前 v4.7.0；或把 `AstroBox插件/` 放进 AstroBox 插件目录 `%APPDATA%\moe.astralsight.astrobox\plugins\Xiaomi Watch Ephemeris Sync\`，含 `manifest.json` + `plugin.wasm` + `icon.png`）。
 2. **使用前隐私声明（10 秒门禁）**：首次打开插件界面时，第一步会自动打开 [https://sxsznb.cn/notice](https://sxsznb.cn/notice) 并开始 10 秒倒计时；满 10 秒后自动解锁插件运行权限。
 3. **首次注册私有协议（二选一）**：
    - **插件内直接导出**：打开插件点「星历数据推送(*>ω<*)」「气象卫星数据推送₍^. .^₎⟆」或「注册私有协议 / Win10修复」，按提示点「保存注册脚本 (.cmd)」保存 `register_astrobox_protocol.cmd` 后双击运行；脚本会自动拉取 `install_eph_launcher.ps1` 并完成全部注册。
@@ -362,20 +362,23 @@ componentize-py -d wit -w psys-world-v4 componentize app -p src -o plugin.wasm
 ## 十一、文件清单
 
 ```
-交付根目录/
-├─ README.md                  # 本文档
+仓库根目录/
+├─ README.md                  # 项目总说明
+├─ epo_sync.py                # 命令行主入口 (内联全部依赖, 约 194 KB, 含星历+天气+DEBUG异常上报)
 ├─ install_eph_launcher.ps1   # 前置安装: 检测/装Python+pycryptodome, 注册协议与Win10私有链
 ├─ Python单文件/
-│  └─ epo_sync.py             # 完整推送工具 (内联全部依赖, 约 193 KB, 含星历+天气+DEBUG异常上报)
-└─ AstroBox插件/
-   ├─ manifest.json           # 插件清单 (v4.7.0, api_level 4, wasi 3, permissions[device])
-   ├─ plugin.wasm             # 编译好的插件
-   ├─ icon.png
-   ├─ README.md               # 插件说明
-   ├─ src/
-   │  ├─ app.py               # 插件源码 (componentize-py)
-   │  └─ cities_db.py         # 国内 3,577 个气象站点压缩检索库
-   └─ wit/                    # WIT 接口定义 (宿主/插件)
+│  └─ epo_sync.py             # 与根目录一致的安装器工作镜像
+├─ AstroBox插件/
+│  ├─ manifest.json           # 插件清单 (v4.7.0, api_level 4, wasi 3, permissions[device])
+│  ├─ plugin.wasm             # 编译好的插件
+│  ├─ icon.png
+│  ├─ README.md               # 插件说明
+│  ├─ src/
+│  │  ├─ app.py               # 插件源码 (componentize-py)
+│  │  └─ cities_db.py         # 国内 3,577 个气象站点压缩检索库
+│  └─ wit/                    # WIT 接口定义 (宿主/插件)
+├─ docs/                      # 排障记录与发布归档说明
+└─ archive/research/          # 01_推送工具～07_固件: 研发过程归档
 ```
 
 `epo_sync.py` 内联的模块：`xiaomi_auth`（加密）、`xiaomi_spp`（帧）、`rfcomm_client`（RFCOMM）、`xiaomi_session`（会话/认证）、`push_eph`（推送编排）、`framing_gen`（CRC32 分块）、`brdc2epo`/`generate_multi`（四星座 EPO 生成）、`rinex_nav`（RINEX 解析）、`analyze_capture`（protobuf 解码）、`astrobox_authkey`（authkey 提取）、`geo_lookup`（Windows 系统定位与代理防护）、`weather_push`（系统天气拉取与 `type=10` 推送）。

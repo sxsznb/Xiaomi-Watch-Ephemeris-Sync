@@ -2,7 +2,7 @@
 
 **绕过小米运动健康，从 PC 直接给 REDMI Watch 5 eSIM 推送 EPO 星历与原生系统天气。**
 
-[![Platform](https://img.shields.io/badge/platform-Windows-blue)](https://github.com/sxsznb/Xiaomi-Watch-Time-Sync)
+[![Platform](https://img.shields.io/badge/platform-Windows-blue)](https://github.com/sxsznb/Xiaomi-Watch-Ephemeris-Sync)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org/)
 [![AstroBox](https://img.shields.io/badge/AstroBox-2.2.6%2B-ff6b35)](https://abox.run/)
 
@@ -16,16 +16,45 @@
 
 | 文件 | 说明 | 链接 |
 |---|---|---|
+| **AstroBox 插件安装包** | 最新版 `.abp`，当前 v4.7.0；历史版本见 Releases | [GitHub Releases](https://github.com/sxsznb/Xiaomi-Watch-Ephemeris-Sync/releases) |
 | `install_eph_launcher.ps1` | 一键安装器（自动装 Python + 依赖、注册协议与 Win10 私有链，含 `-NoDebug`） | [download.sxsznb.cn](https://download.sxsznb.cn/install_eph_launcher.ps1) |
 | `epo_sync.py` | 单文件推送工具（内联全部依赖，约 193 KB，含星历 + 天气 + DEBUG 异常上报） | [download.sxsznb.cn](https://download.sxsznb.cn/ephemeris/epo_sync.py) |
 
+> 安装包已从仓库目录移至 GitHub Releases，仓库只保留源码与文档；全部版本的校验和与归档说明见 [docs/RELEASES.md](docs/RELEASES.md)。
 > **SHA-256**：安装器 `05091b9035e78db1…` / 工具 `e5c1fe13727c7cb5…`。
 > **更新注意**：`.ps1` 里写死了 `epo_sync.py` 的 SHA-256（`e5c1fe13727c7cb5adc39c9e5eb908240868f941cf10e411de86e9fda917d2c6`），插件导出的 `.cmd` 同样写死了 `.ps1` 的 SHA-256，须**同批更新**。
 
 ---
 
+## 项目结构
+
+```text
+.
+├─ epo_sync.py                    # 命令行主入口（单文件实现）
+├─ install_eph_launcher.ps1       # 一键安装器；被插件 SHA-256 锁定，请勿直接改动
+├─ AstroBox插件/                  # 插件源码、清单、图标与已构建 plugin.wasm
+├─ Python单文件/                  # 安装器工作目录：epo_sync.py 镜像与样例 EPO
+├─ docs/                          # CRC32 排障记录与发布归档说明
+└─ archive/research/              # 01_推送工具～07_固件：实验脚本、抓包分析、文档、样本、固件
+```
+
+- **主线代码**：根目录 `epo_sync.py`、`install_eph_launcher.ps1` 与 `AstroBox插件/`。
+- `Python单文件/epo_sync.py` 与根目录版本内容一致，保留该路径是为了兼容安装器的哈希校验和下载流程。
+- `archive/research/` 是研发过程归档，不是最新版入口；复现历史实验时再进入查看。
+
+## 版本发布与归档
+
+- 最新安装包：[GitHub Releases](https://github.com/sxsznb/Xiaomi-Watch-Ephemeris-Sync/releases/latest)
+- 历史版本：v4.0.0、v4.1.0、v4.4.0、v4.5.0、v4.6.0、v4.6.1、v4.7.0，均以 `.abp` 资产提供；`v4.6.0` 原始文件后缀为 `.ab.zip`，发布时仅规范文件名，字节未改。
+- 每个版本的文件名、SHA-256 与归档说明见 [docs/RELEASES.md](docs/RELEASES.md)。
+- 历史 tag 目前指向同一份清理后的提交，仅用于标识构建产物发布；仓库未保留各历史版本对应的独立源码快照。
+
+---
+
 ## 目录
 
+- [项目结构](#项目结构)
+- [版本发布与归档](#版本发布与归档)
 - [为什么做这个](#为什么做这个)
 - [能做什么](#能做什么)
 - [快速开始](#快速开始)
@@ -83,7 +112,7 @@
 
 ### 方式一：AstroBox 插件（一键）
 
-1. 导入 `Xiaomi-Watch-Ephemeris-Sync-v4.7.0.abp`（或将 `AstroBox插件/` 放进 `%APPDATA%\moe.astralsight.astrobox\plugins\Xiaomi Watch Ephemeris Sync\`）。
+1. 从 [Releases](https://github.com/sxsznb/Xiaomi-Watch-Ephemeris-Sync/releases/latest) 下载并导入最新版 `.abp`（当前 v4.7.0；或将 `AstroBox插件/` 放进 `%APPDATA%\moe.astralsight.astrobox\plugins\Xiaomi Watch Ephemeris Sync\`）。
 2. 首次打开插件时，第一步会**自动打开使用前隐私声明 [sxsznb.cn/notice](https://sxsznb.cn/notice) 并倒计时 10 秒**，需阅读满 10 秒解锁后方可运行插件操作。
 3. 打开插件后，若尚未注册协议：
    - **插件内一键导出（推荐）**：直接点「星历数据推送(*>ω<*)」「气象卫星数据推送₍^. .^₎⟆」或「注册私有协议 / Win10修复」，按弹窗点「保存注册脚本 (.cmd)」保存 `register_astrobox_protocol.cmd` 后双击运行一次，自动联网拉取安装器完成配置。

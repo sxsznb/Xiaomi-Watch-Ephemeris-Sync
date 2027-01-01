@@ -32,7 +32,7 @@ struct.pack('<HH', total_chunks, chunk_idx_1based)
 **旧「6 字节 framing + bridge」模型是错的**：真头是 4 字节 `[total, idx]`，所谓 bridge 其实是 `data_type` BE16 前缀 + 数据流本身，末尾 4 字节就是 CRC32。
 
 ## 修复（已应用到本包）
-`02_EPO生成器/framing_gen.py` 的 `gen_bodies` 重写为：
+`archive/research/02_EPO生成器/framing_gen.py` 的 `gen_bodies` 重写为：
 ```python
 import hashlib, struct, zlib
 def gen_bodies(epo: bytes, data_type: int, chunk_size: int = 16384):
@@ -45,10 +45,10 @@ def gen_bodies(epo: bytes, data_type: int, chunk_size: int = 16384):
     total = len(slices)
     return [struct.pack('<HH', total, idx + 1) + sl for idx, sl in enumerate(slices)]
 ```
-`01_推送工具/push_eph.py` 调用改为 `gen_bodies(epo, data_type, chunk_size=chunk_size)`。
+`archive/research/01_推送工具/push_eph.py` 调用改为 `gen_bodies(epo, data_type, chunk_size=chunk_size)`。
 
 ## 验证
-- `04_抓包分析/verify_crc32.py`：对 frames.jsonl 33 次传输 CRC_OK=True / MD5_OK=True。
+- `archive/research/04_抓包分析/verify_crc32.py`：对 frames.jsonl 33 次传输 CRC_OK=True / MD5_OK=True。
 - `framing_gen.py` 自检：type1/3/5 生成 == 抓包逐字节 True。
 - **真表**：announce 驱动 + CRC32，官方新鲜 EPO → GPS→BDS→GAL 全 commit，手表「星历更新完成，有效期 2 天 23 小时，下次同步明天 15:32」。
 - **真表**：自己 brdc2epo 生成的 EPO + CRC32 → 同样 **100% 有效**。brdc2epo 完全自主端到端打通。
@@ -59,7 +59,7 @@ def gen_bodies(epo: bytes, data_type: int, chunk_size: int = 16384):
 - type8 sub1/sub3 = 无关的健康数据同步，不用补。
 
 ## 一键工具
-`02_EPO生成器/brdc2epo_push.py --brdc <file.rnx>`：生成 GPS/BDS/GAL + announce 推送。
+`archive/research/02_EPO生成器/brdc2epo_push.py --brdc <file.rnx>`：生成 GPS/BDS/GAL + announce 推送。
 `--gen-only` 只生成；`--use-files` 推现有 epo_*_fresh.dat。
 
 ## 教训

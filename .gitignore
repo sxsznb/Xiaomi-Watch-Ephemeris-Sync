@@ -1,13 +1,13 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 *.log
 *.bak*
 .env
 *.pem
 *.key
-# Local snapshot archives (release packages above are tracked)
+# Local snapshot archives (release packages live in GitHub Releases)
 星历.zip
 星历 - 副本.zip
 # Raw device captures (may contain personal session/location data)
-04_抓包分析/frames.jsonl
-04_抓包分析/MiFitness_sync_cycle.txt
+archive/research/04_抓包分析/frames.jsonl
+archive/research/04_抓包分析/MiFitness_sync_cycle.txt
