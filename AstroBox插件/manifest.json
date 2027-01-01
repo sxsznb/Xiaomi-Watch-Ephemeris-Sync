@@ -1,0 +1,14 @@
+{
+  "name": "Xiaomi Watch Ephemeris Sync",
+  "icon": "icon.png",
+  "version": "4.7.0",
+  "description": "一键推送 REDMI Watch 5 eSIM 星历与系统天气：提供「星历数据推送(*>ω<*)」（GPS/BDS/GAL）与「气象卫星数据推送₍^. .^₎⟆」（星历+实况/7日/23小时天气融合同步），推完自动重启 AstroBox。v4.7 精简面板交互（移除停止守护），含 sxsznb.cn/notice 10 秒隐私声明门禁、仅异常 DEBUG 脱敏上报与「不以DEBUG模式运行」开关。",
+  "author": "sxsznb",
+  "website": "https://github.com/sxsznb/Xiaomi-Watch-Time-Sync",
+  "entry": "plugin.wasm",
+  "wasi_version": 3,
+  "api_level": 4,
+  "permissions": [
+    "device"
+  ]
+}
